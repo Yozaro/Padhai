@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Bot Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>📚 Study Bot Manager</h1>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </header>
+
+        <main>
+            <!-- Sidebar: List of Channels/Subjects -->
+            <aside class="sidebar">
+                <h3>Subjects</h3>
+                <div id="channel-list" class="channel-list">
+                    <p>Loading...</p>
+                </div>
+            </aside>
+
+            <!-- Main Content: Chapter Editor -->
+            <section class="editor-area">
+                <div id="editor-header">
+                    <h2 id="current-subject">Select a Subject</h2>
+                    <span id="current-channel-id" style="display:none;"></span>
+                </div>
+
+                <div id="editor-controls" style="display:none;">
+                    
+                    <!-- New: Settings Area -->
+                    <div class="settings-box">
+                        <h3>⚙️ Channel Settings</h3>
+                        <div class="icon-inputs">
+                            <label>Blue Status: <input type="text" id="blue-icon" placeholder="🔵" maxlength="2"></label>
+                            <label>Green Status: <input type="text" id="green-icon" placeholder="🟢" maxlength="2"></label>
+                        </div>
+                        <div class="icon-inputs" style="margin-top: 10px;">
+                            <label>Blue Header: <input type="text" id="blue-header" placeholder="👤" maxlength="2"></label>
+                            <label>Green Header: <input type="text" id="green-header" placeholder="👤" maxlength="2"></label>
+                        </div>
+                        <div style="margin-top: 10px;">
+                             <label>Table Style: 
+                                 <select id="table-style" style="width: auto; padding: 5px; margin-left: 10px; background: #40444b; color: white; border: 1px solid #202225;">
+                                     <option value="vertical">Vertical (Default)</option>
+                                     <option value="double">Double Line (Retro)</option>
+                                     <option value="rounded">Rounded (Modern)</option>
+                                     <option value="minimalist">Minimalist</option>
+                                     <option value="horizontal">Horizontal Lines</option>
+                                     <option value="invisible">Invisible Grid</option>
+                                     <option value="dashed">Dashed Lines</option>
+                                 </select>
+                             </label>
+                        </div>
+                        <div style="margin-top: 10px; display: flex; gap: 10px;">
+                            <button onclick="saveSettings()" class="mini-btn">Update Settings</button>
+                            <button onclick="deleteSubject()" class="mini-btn" style="background-color: var(--danger-color);">Delete Subject</button>
+                        </div>
+                    </div>
+
+                    <h3>📝 Chapter List</h3>
+                    <textarea id="chapter-input" placeholder="Paste your chapter list here... (One per line)"></textarea>
+                    
+                    <div class="actions">
+                        <button onclick="saveChapters()" class="save-btn">💾 Save New List (Replace)</button>
+                        <button onclick="appendChapters()" class="append-btn">➕ Append to List</button>
+                        <button onclick="clearChapters()" class="delete-btn">🗑️ Clear All</button>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                        <h3>Current Preview</h3>
+                        <button onclick="copyToEditor()" class="mini-btn">📝 Copy All to Editor</button>
+                    </div>
+                    <div id="preview-list" class="preview-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+:root {
+    --bg-color: #2c2f33;
+    --sidebar-bg: #23272a;
+    --text-color: #ffffff;
+    --accent-color: #7289da;
+    --danger-color: #f04747;
+    --success-color: #43b581;
+}
+
+body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-color); }
+.login-body { display: flex; justify-content: center; align-items: center; height: 100vh; }
+.login-container { background: var(--sidebar-bg); padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+input, textarea { background: #40444b; border: 1px solid #202225; color: white; padding: 10px; border-radius: 4px; width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+button { cursor: pointer; padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; color: white; transition: filter 0.2s; }
+button:hover { filter: brightness(110%); }
+.save-btn { background-color: var(--accent-color); }
+.append-btn { background-color: var(--success-color); }
+.delete-btn { background-color: var(--danger-color); }
+.logout-btn { background-color: #40444b; }
+.mini-btn { padding: 5px 10px; background-color: #40444b; font-size: 0.9em; }
+
+/* Dashboard Layout */
+.app-container { display: flex; flex-direction: column; height: 100vh; }
+header { background: var(--sidebar-bg); padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #202225; }
+main { display: flex; flex: 1; overflow: hidden; }
+.sidebar { width: 250px; background: var(--sidebar-bg); padding: 1rem; overflow-y: auto; }
+.channel-item { padding: 10px; background: #40444b; margin-bottom: 5px; border-radius: 4px; cursor: pointer; }
+.channel-item:hover { background: #7289da; }
+.channel-item.active { background: #7289da; font-weight: bold; }
+.editor-area { flex: 1; padding: 2rem; overflow-y: auto; }
+#chapter-input { height: 200px; font-family: monospace; }
+.actions { margin-top: 10px; display: flex; gap: 10px; }
+.preview-list { 
+    margin-top: 20px; 
+    background: #202225; 
+    padding: 1rem; 
+    border-radius: 4px; 
+    font-family: monospace; 
+    /* Removed white-space: pre-wrap to handle rows */
+}
+
+.chapter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid #2f3136;
+}
+
+.chapter-row:last-child { border-bottom: none; }
+
+.chapter-row:hover { background-color: #2f3136; }
+
+.chapter-info { flex: 1; }
+
+.edit-actions { display: flex; gap: 5px; }
+
+/* Inline Edit Input */
+.inline-input {
+    width: 70%;
+    margin-bottom: 0;
+    padding: 5px;
+    background: #40444b;
+    border: 1px solid #7289da;
+    color: white;
+}
+
+/* Settings Box */
+.settings-box { background: #202225; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #40444b; }
+.icon-inputs { display: flex; gap: 20px; align-items: center; }
+.icon-inputs label { display: flex; align-items: center; gap: 10px; }
+.icon-inputs input { width: 50px; text-align: center; font-size: 1.2em; margin-bottom: 0; }
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .app-container { flex-direction: column; }
+    
+    .sidebar { 
+        width: 100%; 
+        height: 150px; 
+        box-sizing: border-box; 
+        border-bottom: 2px solid #202225;
+    }
+
+    .editor-area { padding: 1rem; }
+    
+    .icon-inputs { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 10px; 
+    }
+
+    .actions { 
+        flex-direction: column; 
+    }
+
+    button { 
+        width: 100%; 
+        padding: 15px; /* Larger touch target */
+    }
+
+    input[type="text"] {
+        font-size: 16px; /* Prevents iOS auto-zoom */
+    }
+}
